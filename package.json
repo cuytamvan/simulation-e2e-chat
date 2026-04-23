@@ -1,0 +1,17 @@
+{
+  "name": "simulation-chat-e2e",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/ioredis": "^5.0.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "ioredis": "^5.10.1",
+    "socket.io": "^4.8.3"
+  }
+}

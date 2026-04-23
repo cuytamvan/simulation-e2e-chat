@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Realtime Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <main class="app-shell">
+      <aside class="panel sidebar">
+        <h1>Secure Chat</h1>
+        <p class="subtitle">Realtime encrypted messaging</p>
+
+        <form id="registerForm" class="register-form">
+          <label for="username">Choose identity</label>
+          <select id="username" required>
+            <option value="cuy">cuy</option>
+            <option value="dodo">dodo</option>
+            <option value="wowo">wowo</option>
+          </select>
+          <button type="submit">Register and Load Key</button>
+        </form>
+
+        <section class="status-box">
+          <h2>Session</h2>
+          <p id="sessionText">Not connected</p>
+          <button id="refreshContacts" type="button">Refresh Contacts</button>
+        </section>
+
+        <section class="contact-box">
+          <div class="section-title-row">
+            <h2>Contacts</h2>
+            <span id="contactCount">0</span>
+          </div>
+          <div id="contactList" class="contact-list"></div>
+        </section>
+      </aside>
+
+      <section class="panel chat-panel">
+        <header class="chat-header">
+          <div>
+            <h2 id="chatTitle">Select contact</h2>
+            <p id="chatHint">
+              Messages are encrypted before they leave your browser.
+            </p>
+          </div>
+        </header>
+
+        <div id="messageList" class="message-list"></div>
+
+        <form id="messageForm" class="message-form">
+          <textarea
+            id="messageInput"
+            placeholder="Write a secure message..."
+            rows="2"
+            maxlength="1500"
+            required
+          ></textarea>
+          <button type="submit">Send Encrypted</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
